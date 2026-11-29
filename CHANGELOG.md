@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 0.3.15 — 2026-11-29
+
+- Support DSH `0.2.2-rc.5` and `0.2.3-alpha.3` across the compatibility table and required host peer ranges. The `0.2.2-rc.5` update incorporates the original compatibility change from [#40](https://github.com/Anionex/dsh-turn-rewind/pull/40) and addresses the installation error in [#41](https://github.com/Anionex/dsh-turn-rewind/issues/41).
+- 兼容性表及宿主 peer 版本范围明确支持 DSH `0.2.2-rc.5` 和 `0.2.3-alpha.3`。其中 `0.2.2-rc.5` 适配沿用 [#40](https://github.com/Anionex/dsh-turn-rewind/pull/40) 最初的兼容性变更，修复 [#41](https://github.com/Anionex/dsh-turn-rewind/issues/41) 报告的安装错误。
+
 ## 0.3.14 — 2026-11-21
 
 - Support DSH `0.2.2-rc.3` in the compatibility declaration and settings peer range, fixing the Desktop Profile installation rejection reported in [#38](https://github.com/Anionex/dsh-turn-rewind/issues/38).
