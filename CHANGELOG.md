@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 0.3.16 — 2026-12-15
+
+- Support DSH `0.3.0-rc.2` in the compatibility manifest and host peer ranges.
+- 兼容性声明和宿主依赖范围新增对 DSH `0.3.0-rc.2` 的支持。
+
 ## 0.3.15 — 2026-11-29
 
 - Support DSH `0.2.2-rc.5` and `0.2.3-alpha.3` across the compatibility table and required host peer ranges. The `0.2.2-rc.5` update incorporates the original compatibility change from [#40](https://github.com/Anionex/dsh-turn-rewind/pull/40) and addresses the installation error in [#41](https://github.com/Anionex/dsh-turn-rewind/issues/41).
