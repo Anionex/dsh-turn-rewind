@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 0.3.17 — 2026-12-19
+
+- Allow newer DSH releases, including prereleases, without waiting for a plugin update. Verified on DSH `0.3.0-rc.4`.
+- 允许安装到后续 DSH 版本（含预发布版），无需等待插件逐版更新。已验证 DSH `0.3.0-rc.4`。
+
 ## 0.3.16 — 2026-12-15
 
 - Support DSH `0.3.0-rc.2` in the compatibility manifest and host peer ranges.
