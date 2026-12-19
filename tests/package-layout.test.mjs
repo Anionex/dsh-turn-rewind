@@ -35,7 +35,7 @@ test('package is a portable, prebuilt DSH Profile Bundle', async () => {
   // the client declares no extra module request.
   assert.equal(pkg.dsh?.client?.external, undefined)
   assert.deepEqual(pkg.dsh?.compatibility, {
-    dsh: '>=0.1.0-rc.8 <0.2.0 || ^0.1.7-rc.1 || 0.2.0-rc.2 || 0.2.1-rc.2 || 0.2.1-rc.3 || 0.2.1-rc.5 || 0.2.2-rc.1 || 0.2.2-rc.3 || 0.2.2-rc.5 || 0.2.3-alpha.3 || 0.3.0-rc.2',
+    dsh: '>=0.1.0-rc.8 || >=0.1.7-rc.1 || >=0.2.0-rc.2 || >=0.2.1-rc.2 || >=0.2.2-rc.1 || >=0.2.3-alpha.3 || >=0.3.0-rc.2',
     dshReleases: {
       '0.1.0-rc.8': 'compatible',
       '0.1.1-rc.1': 'compatible',
@@ -57,6 +57,7 @@ test('package is a portable, prebuilt DSH Profile Bundle', async () => {
       '0.2.2-rc.5': 'compatible',
       '0.2.3-alpha.3': 'compatible',
       '0.3.0-rc.2': 'compatible',
+      '0.3.0-rc.4': 'compatible',
     },
     profiles: ['web'],
   })
@@ -70,11 +71,9 @@ test('package is a portable, prebuilt DSH Profile Bundle', async () => {
   assert.equal(typeof pkg.scripts?.build, 'string')
   assert.equal(typeof pkg.scripts?.prepack, 'string')
   assert.equal(pkg.peerDependencies?.['@deepseek-ai/cordis'], '^4.0.1 || 4.2.0-alpha.2')
-  // One clause per release line: semver only admits a prerelease when a comparator
-  // with the same major.minor.patch also carries one, so `>=0.1.0-rc.8 <0.2.0` alone
-  // silently refuses every later prerelease — 0.1.5-rc.1 included.
+  // DSH includes prereleases. npm also needs a comparator for each known prerelease tuple.
   const settingsRange = '>=0.1.0-rc.8 <0.2.0 || ^0.1.1-rc.1 || ^0.1.2-alpha.1 || ^0.1.5-rc.1'
-  assert.equal(pkg.peerDependencies?.['@deepseek-ai/dsh-settings'], `0.2.1-rc.3 || ${settingsRange} || 0.2.0-rc.2 || 0.2.1-rc.2 || 0.2.1-rc.5 || 0.2.2-rc.1 || 0.2.2-rc.3 || 0.2.2-rc.5 || 0.2.3-alpha.3 || 0.3.0-rc.2`)
+  assert.equal(pkg.peerDependencies?.['@deepseek-ai/dsh-settings'], '>=0.1.0-rc.8 || >=0.1.1-rc.1 || >=0.1.2-alpha.1 || >=0.1.5-rc.1 || >=0.2.0-rc.2 || >=0.2.1-rc.2 || >=0.2.2-rc.1 || >=0.2.3-alpha.3 || >=0.3.0-rc.2')
   assert.equal(pkg.peerDependenciesMeta?.['@deepseek-ai/dsh-settings']?.optional, true)
   assert.equal(pkg.devDependencies?.['@deepseek-ai/dsh-settings'], settingsRange)
   assert.equal(pkg.peerDependencies?.['@deepseek-ai/dsh-client-runtime'], undefined)
